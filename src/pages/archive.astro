@@ -6,8 +6,10 @@ import MainGridLayout from "@layouts/MainGridLayout.astro";
 import { getSortedPostsList } from "../utils/content-utils";
 
 const sortedPostsList = await getSortedPostsList();
-const tags = [...new Set(sortedPostsList.flatMap(p => p.data.tags ?? []))];
-const categories = [...new Set(sortedPostsList.map(p => p.data.category).filter(Boolean))];
+const tags = [...new Set(sortedPostsList.flatMap((p) => p.data.tags ?? []))];
+const categories = [
+	...new Set(sortedPostsList.map((p) => p.data.category).filter(Boolean)),
+];
 ---
 
 <MainGridLayout title={i18n(I18nKey.archive)}>
